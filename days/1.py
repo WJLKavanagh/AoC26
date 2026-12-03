@@ -5,7 +5,7 @@ import random
 ## Dumb boy first thing in the morning attempt, added DUMB: flags
 
 with open("input/1.txt", "r") as f:
-    raw_lines = f.readlines()   # DUMB: processed linearly, why read in?
+    raw_lines = f.readlines()   # DUMB: processed linearly, why read in at all? process as we go.
 
 def dumb_boy_solution(lines):
     data = {}
@@ -54,14 +54,14 @@ def dumb_boy_solution(lines):
         elif data[k] < small_values[2]:
             smallest[2] = k
 
-    return largest, smallest
+    return largest, smallest    
 
 
-# --- Using the libraries that exist rather than recreating them badly
+# --- Using the libraries that exist rather than recreating them badly ---
 from collections import Counter
 import math
 
-def counter_solution(lines):
+def counter_solution(lines):        ## or, "what if we did it sensibly"
     counts = Counter(int(line) for line in lines)
     ordered = [k for k,v in counts.most_common()]
     return math.prod(ordered[:3]), math.prod(ordered[-3:])
